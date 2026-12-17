@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Đăng nhập";
+    var returnUrl = ViewBag.ReturnUrl as string;
+}
+
+<div class="row justify-content-center py-3">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="p-4 text-white text-center" style="background:linear-gradient(135deg,#14532d,#16a34a);">
+                <i class="bi bi-person-circle display-5"></i>
+                <h2 class="h4 fw-bold mt-2 mb-0">Đăng Nhập Hệ Thống</h2>
+                <small class="opacity-75">Nông Sản Sạch Việt Nam XML</small>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="DangNhap" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên đăng nhập</label>
+                        <input type="text" id="txtUser" name="tenDangNhap" class="form-control" required autofocus placeholder="Nhập tên đăng nhập..." />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Mật khẩu</label>
+                        <input type="password" id="txtPass" name="matKhau" class="form-control" required placeholder="Nhập mật khẩu..." />
+                    </div>
+                    <button type="submit" class="btn btn-organic btn-lg w-100 rounded-pill mb-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
+                    </button>
+                </form>
+
+                <div class="bg-light rounded-3 p-3 small mb-3">
+                    <div class="fw-bold text-success mb-2"><i class="bi bi-key-fill me-1"></i>Tài khoản mẫu (Click để điền nhanh):</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill" onclick="document.getElementById('txtUser').value='admin';document.getElementById('txtPass').value='123456';">
+                            Admin: <strong>admin / 123456</strong>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="document.getElementById('txtUser').value='khachhang1';document.getElementById('txtPass').value='123456';">
+                            Khách: <strong>khachhang1 / 123456</strong>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center small">
+                    Chưa có tài khoản? <a asp-action="DangKy" class="fw-bold text-success">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

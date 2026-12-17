@@ -1,0 +1,51 @@
+@model TaiKhoan
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold text-success mb-3"><i class="bi bi-person-vcard me-2"></i>Hồ Sơ Tài Khoản</h2>
+                <form asp-action="HoSo" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Tên đăng nhập</label>
+                            <input asp-for="TenDangNhap" class="form-control" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Quyền tài khoản</label>
+                            <input asp-for="Quyen" class="form-control" readonly />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Họ và tên</label>
+                            <input asp-for="HoTen" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Số điện thoại</label>
+                            <input asp-for="SDT" class="form-control" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Địa chỉ</label>
+                            <input asp-for="DiaChi" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Mật khẩu (giữ nguyên nếu không đổi)</label>
+                            <input asp-for="MatKhau" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-organic rounded-pill px-4">Lưu thay đổi &amp; Đồng bộ XML</button>
+                        <a asp-controller="DonHang" asp-action="CuaToi" class="btn btn-outline-success rounded-pill">Đơn hàng của tôi</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
