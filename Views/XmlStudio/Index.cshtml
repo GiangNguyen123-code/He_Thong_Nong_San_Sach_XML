@@ -1,0 +1,384 @@
+@model XmlStudioViewModel
+@{
+    ViewData["Title"] = "XML Studio - Đồng bộ, XSD, XSLT & XPath";
+}
+
+<!-- Header -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+    <div class="p-4 text-white" style="background:linear-gradient(135deg,#052e16 0%,#14532d 55%,#0f766e 100%);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-warning text-dark mb-2">TRUNG TÂM DEMO CÔNG NGHỆ XML</span>
+                <h1 class="h3 fw-bold mb-1"><i class="bi bi-filetype-xml me-2"></i>XML Studio — SQL Server ↔ XML, XSD, XSLT &amp; XPath</h1>
+                <p class="mb-0 small opacity-90">
+                    Thư mục dữ liệu: <code>wwwroot/xml_data/</code> • Hỗ trợ xuất/nhập 2 chiều SQL Server, kiểm định XSD chi tiết dòng/cột và xuất báo cáo XSLT động.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <form asp-action="ExportDbToXml" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="entity" value="ALL" />
+                    <button type="submit" class="btn btn-warning fw-bold rounded-pill text-dark">
+                        <i class="bi bi-arrow-repeat me-1"></i>Xuất TẤT CẢ DB → XML
+                    </button>
+                </form>
+                <a href="/rss" target="_blank" class="btn btn-outline-light rounded-pill">
+                    <i class="bi bi-rss-fill text-warning me-1"></i>Feed RSS 2.0
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh chọn bảng dữ liệu -->
+    <div class="card-body p-3 bg-light">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="small fw-bold text-muted me-1">Chọn bảng / tệp XML:</span>
+            @foreach (var st in Model.FileStatuses)
+            {
+                var active = st.EntityKey.Equals(Model.SelectedEntity, StringComparison.OrdinalIgnoreCase);
+                <a asp-action="Index" asp-route-entity="@st.EntityKey"
+                   class="btn btn-sm rounded-pill @(active ? "btn-success fw-bold" : "btn-outline-success bg-white")">
+                    <i class="bi bi-file-earmark-code me-1"></i>@st.XmlFileName
+                    <span class="badge @(active ? "bg-light text-success" : "bg-success-subtle text-success") ms-1">
+                        @((st.SizeBytes / 1024.0).ToString("0.0")) KB
+                    </span>
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Thông báo kết quả đồng bộ -->
+@if (Model.SyncReport != null)
+{
+    <div class="alert @(Model.SyncReport.Success ? "alert-success" : "alert-danger") border-0 shadow-sm rounded-4 mb-4">
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi @(Model.SyncReport.Success ? "bi-check-circle-fill" : "bi-x-octagon-fill") fs-4"></i>
+            <div>
+                <div class="fw-bold">[@Model.SyncReport.Direction] — @Model.SyncReport.EntityName</div>
+                <div>@Model.SyncReport.Message</div>
+                <small class="opacity-75">Thời điểm: @Model.SyncReport.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</small>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Khu vực kết quả kiểm định XSD (cả Server-side & AJAX) -->
+<div id="validationAlertHost" class="mb-4">
+    @if (Model.ValidationResult != null)
+    {
+        if (Model.ValidationResult.IsValid)
+        {
+            <div class="alert alert-success border-0 shadow-sm rounded-4">
+                <h6 class="fw-bold mb-1"><i class="bi bi-patch-check-fill me-2"></i>@Model.ValidationResult.Summary</h6>
+                <div class="small">Đã kiểm định bằng <code>XmlSchemaSet</code> với lược đồ <code>@Model.ValidationResult.SchemaFile</code> — không có lỗi cú pháp hay vi phạm kiểu dữ liệu/ràng buộc.</div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger border-0 shadow-sm rounded-4">
+                <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-octagon-fill me-2"></i>@Model.ValidationResult.Summary</h6>
+                <div class="table-responsive bg-white rounded-3">
+                    <table class="table table-sm table-bordered mb-0 small">
+                        <thead class="table-danger">
+                            <tr>
+                                <th style="width:90px;">Dòng</th>
+                                <th style="width:90px;">Cột</th>
+                                <th style="width:110px;">Mức độ</th>
+                                <th>Mô tả lỗi chi tiết từ XmlSchemaSet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var err in Model.ValidationResult.Errors)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-danger">Dòng @err.LineNumber</td>
+                                    <td>Cột @err.LinePosition</td>
+                                    <td><span class="badge bg-danger">@err.Severity</span></td>
+                                    <td class="font-monospace">@err.Message</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<!-- PHẦN 1: ĐỒNG BỘ 2 CHIỀU + TRÌNH SOẠN THẢO RAW XML & XEM XSD + VALIDATE XSD -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h5 class="fw-bold text-success mb-0">
+                <i class="bi bi-code-square me-2"></i>1. Đồng bộ DB ↔ XML &amp; Kiểm định lược đồ XSD (<code>@(Model.SelectedEntity).xml</code> / <code>@(Model.SelectedEntity).xsd</code>)
+            </h5>
+            <small class="text-muted">Bạn có thể sửa trực tiếp XML bên dưới (ví dụ sửa <code>GiaBan</code> thành số âm hoặc xóa rỗng <code>MaNS</code>) rồi bấm <strong>Validate XSD</strong> để kiểm chứng bắt lỗi theo dòng/cột.</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="@Model.XmlFilePath" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>Mở file .xml</a>
+            <a href="@Model.XsdFilePath" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>Mở file .xsd</a>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form id="xmlStudioForm" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="entity" id="studioEntity" value="@Model.SelectedEntity" />
+
+            <!-- Nút thao tác chính -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                @if (Model.SelectedEntity != "ChatbotFAQ")
+                {
+                    <button type="submit" formaction="@Url.Action("ExportDbToXml")" class="btn btn-success rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-database-down me-1"></i>Xuất Database → XML
+                    </button>
+                }
+                <button type="submit" formaction="@Url.Action("ImportXmlToDb")" class="btn btn-primary rounded-pill px-3 fw-semibold">
+                    <i class="bi bi-database-up me-1"></i>@(Model.SelectedEntity == "ChatbotFAQ" ? "Kiểm định & Lưu ChatbotFAQ.xml" : "Cập nhật XML → Database")
+                </button>
+                <button type="button" id="btnValidateAjax" class="btn btn-warning rounded-pill px-3 fw-bold text-dark">
+                    <i class="bi bi-shield-check me-1"></i>Kiểm tra hợp lệ (Validate XSD)
+                </button>
+                <button type="button" id="btnInjectError" class="btn btn-outline-danger rounded-pill px-3">
+                    <i class="bi bi-bug me-1"></i>Chèn XML lỗi mẫu (Test XSD)
+                </button>
+                <a asp-action="Index" asp-route-entity="@Model.SelectedEntity" class="btn btn-outline-secondary rounded-pill px-3">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Khôi phục XML gốc
+                </a>
+            </div>
+
+            <div class="row g-3">
+                <!-- Cột trái: Raw XML có thể sửa thử -->
+                <div class="col-lg-7">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="small fw-bold text-dark"><i class="bi bi-filetype-xml text-success me-1"></i>Nội dung thô Raw XML — <code>@(Model.SelectedEntity).xml</code> (Chỉnh sửa được)</label>
+                        @if (Model.LastModified.HasValue)
+                        {
+                            <small class="text-muted">Cập nhật: @Model.LastModified.Value.ToString("HH:mm:ss dd/MM/yyyy")</small>
+                        }
+                    </div>
+                    <div class="xml-editor-wrap">
+                        <div id="xmlLineNumbers" class="xml-line-numbers">1</div>
+                        <textarea id="rawXmlEditor" name="rawXml" class="xml-code-textarea" spellcheck="false">@Model.RawXml</textarea>
+                    </div>
+                </div>
+
+                <!-- Cột phải: XSD Schema -->
+                <div class="col-lg-5">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="small fw-bold text-dark"><i class="bi bi-file-earmark-check text-primary me-1"></i>Lược đồ chuẩn XSD — <code>@(Model.SelectedEntity).xsd</code></label>
+                        <span class="badge bg-primary-subtle text-primary">XML Schema 1.0</span>
+                    </div>
+                    <pre class="xsd-code-viewer">@Model.RawXsd</pre>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PHẦN 2: BIẾN ĐỔI & XUẤT BÁO CÁO XSLT (XslCompiledTransform + <xsl:param>) -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom">
+        <h5 class="fw-bold text-success mb-0">
+            <i class="bi bi-file-earmark-richtext me-2"></i>2. Biến đổi &amp; Xuất Báo Cáo HTML bằng XSLT (<code>XslCompiledTransform</code> + <code>&lt;xsl:param&gt;</code>)
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Chọn mẫu XSLT</label>
+                <select id="xsltType" class="form-select">
+                    <option value="NongSan">DanhSachNongSan.xslt (Nông sản)</option>
+                    <option value="DonHang">ChiTietDonHang.xslt (Đơn hàng)</option>
+                    <option value="TinTuc">DanhSachTinTuc.xslt (Tin tức)</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Tham số <code>keyword</code> (Từ khóa lọc)</label>
+                <input type="text" id="xsltKeyword" class="form-control" placeholder="VD: Đà Lạt, ST25, Ri6, DH001..." />
+            </div>
+            <div class="col-md-3" id="xsltExtraBox">
+                <label class="form-label small fw-semibold" id="xsltExtraLabel">Tham số phụ (<code>maDM</code> / <code>trangThai</code>)</label>
+                <input type="text" id="xsltExtraVal" class="form-control" placeholder="VD: DM01 hoặc ChoXacNhan..." />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="button" id="btnPreviewXslt" class="btn btn-organic rounded-pill flex-grow-1">
+                    <i class="bi bi-eye me-1"></i>Xem trước
+                </button>
+                <button type="button" id="btnOpenXsltTab" class="btn btn-outline-success rounded-pill" title="Mở toàn màn hình trên tab mới">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3 small">
+            <span class="text-muted">Demo nhanh XSLT:</span>
+            <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-0 px-2" onclick="runQuickXslt('NongSan','Đà Lạt','')">Nông sản Đà Lạt</button>
+            <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-0 px-2" onclick="runQuickXslt('NongSan','','DM02')">Trái cây miền Tây (DM02)</button>
+            <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-0 px-2" onclick="runQuickXslt('DonHang','','ChoXacNhan')">Đơn hàng Chờ xác nhận</button>
+            <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-0 px-2" onclick="runQuickXslt('DonHang','DH001','')">Hóa đơn #DH001</button>
+            <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-0 px-2" onclick="runQuickXslt('TinTuc','XML','')">Tin tức chứa "XML"</button>
+        </div>
+
+        <div id="xsltFrameContainer" class="border rounded-4 overflow-hidden bg-light" style="display:none;">
+            <iframe id="xsltPreviewFrame" style="width:100%;height:560px;border:none;"></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- PHẦN 3: XPATH PLAYGROUND TRỰC TIẾP TRÊN XML -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom">
+        <h5 class="fw-bold text-success mb-0">
+            <i class="bi bi-terminal-fill me-2"></i>3. Thử nghiệm Truy vấn XPath trực tiếp trên <code>@(Model.SelectedEntity).xml</code>
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="input-group mb-2">
+            <span class="input-group-text bg-dark text-success font-monospace">XPath</span>
+            <input type="text" id="xpathInput" class="form-control font-monospace"
+                   value="@(Model.SelectedEntity == "NongSan" ? "//NongSan[GiaBan <= 150000]/TenNS" : Model.SelectedEntity == "DonHang" ? "//DonHang[TrangThai='ChoXacNhan']" : $"//{Model.SelectedEntity}")" />
+            <button type="button" id="btnRunXPath" class="btn btn-organic px-4">Thực thi XPath</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3 small">
+            <span class="text-muted">Ví dụ nhanh:</span>
+            <button type="button" class="btn btn-sm btn-light border rounded-pill py-0" onclick="runSampleXPath('//NongSan[GiaBan &lt; 100000]/TenNS')">Nông sản giá &lt; 100k</button>
+            <button type="button" class="btn btn-sm btn-light border rounded-pill py-0" onclick="runSampleXPath('//NongSan[LuotBan &gt;= 250]')">Nông sản bán chạy (&ge;250)</button>
+            <button type="button" class="btn btn-sm btn-light border rounded-pill py-0" onclick="runSampleXPath('count(//*[local-name() != \'DanhSachNongSan\'])')">Đếm phần tử</button>
+        </div>
+        <div id="xpathOutput" class="xpath-console" style="min-height:90px;max-height:280px;overflow:auto;">
+            Nhập biểu thức XPath và bấm "Thực thi XPath" để xem kết quả nút XML trả về...
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const editor = document.getElementById('rawXmlEditor');
+    const lineNums = document.getElementById('xmlLineNumbers');
+    const entity = document.getElementById('studioEntity').value;
+    const alertHost = document.getElementById('validationAlertHost');
+
+    function updateLines() {
+        const lines = editor.value.split('\n').length;
+        let out = '';
+        for (let i = 1; i <= lines; i++) out += i + '\n';
+        lineNums.textContent = out;
+    }
+    editor.addEventListener('input', updateLines);
+    editor.addEventListener('scroll', () => { lineNums.scrollTop = editor.scrollTop; });
+    updateLines();
+
+    function escapeHtml(s) {
+        return (s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderValidation(res) {
+        if (res.isValid) {
+            alertHost.innerHTML = `<div class="alert alert-success border-0 shadow-sm rounded-4">
+                <h6 class="fw-bold mb-1"><i class="bi bi-patch-check-fill me-2"></i>${escapeHtml(res.summary)}</h6>
+                <div class="small">Đã kiểm định bằng <code>XmlSchemaSet</code> với lược đồ <code>${escapeHtml(res.schemaFile)}</code> — 0 lỗi!</div>
+            </div>`;
+        } else {
+            let rows = res.errors.map(e => `<tr>
+                <td class="fw-bold text-danger">Dòng ${e.lineNumber}</td>
+                <td>Cột ${e.linePosition}</td>
+                <td><span class="badge bg-danger">${escapeHtml(e.severity)}</span></td>
+                <td class="font-monospace">${escapeHtml(e.message)}</td>
+            </tr>`).join('');
+            alertHost.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">
+                <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-octagon-fill me-2"></i>${escapeHtml(res.summary)}</h6>
+                <div class="table-responsive bg-white rounded-3">
+                    <table class="table table-sm table-bordered mb-0 small">
+                        <thead class="table-danger">
+                            <tr><th style="width:90px;">Dòng</th><th style="width:90px;">Cột</th><th style="width:110px;">Mức độ</th><th>Chi tiết lỗi XSD</th></tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+        alertHost.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('btnValidateAjax').addEventListener('click', async () => {
+        const fd = new FormData();
+        fd.append('entity', entity);
+        fd.append('rawXml', editor.value);
+        const r = await fetch('@Url.Action("ValidateXsdAjax")', { method: 'POST', body: fd });
+        const data = await r.json();
+        renderValidation(data);
+    });
+
+    document.getElementById('btnInjectError').addEventListener('click', async () => {
+        const r = await fetch('@Url.Action("SampleInvalidXml")?entity=' + encodeURIComponent(entity));
+        const data = await r.json();
+        editor.value = data.xml;
+        updateLines();
+        // Tự động validate ngay để trình diễn lỗi dòng/cột tức thì
+        document.getElementById('btnValidateAjax').click();
+    });
+
+    // XSLT Preview / Open Tab
+    function buildXsltUrl() {
+        const type = document.getElementById('xsltType').value;
+        const kw = document.getElementById('xsltKeyword').value.trim();
+        const extra = document.getElementById('xsltExtraVal').value.trim();
+        const params = new URLSearchParams({ type });
+        if (kw) params.set('keyword', kw);
+        if (extra) {
+            if (type === 'NongSan') params.set('maDM', extra);
+            else if (type === 'DonHang') params.set('trangThai', extra);
+        }
+        return '@Url.Action("XsltReport")?' + params.toString();
+    }
+
+    document.getElementById('btnPreviewXslt').addEventListener('click', () => {
+        const wrap = document.getElementById('xsltFrameContainer');
+        const frame = document.getElementById('xsltPreviewFrame');
+        wrap.style.display = 'block';
+        frame.src = buildXsltUrl();
+    });
+
+    document.getElementById('btnOpenXsltTab').addEventListener('click', () => {
+        window.open(buildXsltUrl(), '_blank');
+    });
+
+    window.runQuickXslt = function (type, kw, extra) {
+        document.getElementById('xsltType').value = type;
+        document.getElementById('xsltKeyword').value = kw;
+        document.getElementById('xsltExtraVal').value = extra;
+        document.getElementById('btnPreviewXslt').click();
+    };
+
+    // XPath Playground
+    async function runXPath() {
+        const expr = document.getElementById('xpathInput').value.trim();
+        const out = document.getElementById('xpathOutput');
+        const fd = new FormData();
+        fd.append('entity', entity);
+        fd.append('xpath', expr);
+        const r = await fetch('@Url.Action("RunXPath")', { method: 'POST', body: fd });
+        const data = await r.json();
+        if (!data.success) {
+            out.innerHTML = `<span class="text-danger">${escapeHtml(data.error)}</span>`;
+            return;
+        }
+        if (data.count === 0) {
+            out.innerHTML = `<span class="text-warning">Kết quả: 0 nút phù hợp với biểu thức "${escapeHtml(expr)}".</span>`;
+            return;
+        }
+        out.innerHTML = `<div class="text-warning mb-2">Tìm thấy ${data.count} kết quả trên ${escapeHtml(entity)}.xml:</div>` +
+            data.matches.map((m, i) => `<div class="border-top border-secondary pt-1 mt-1"><span class="text-secondary">[${i+1}]</span> ${escapeHtml(m)}</div>`).join('');
+    }
+
+    document.getElementById('btnRunXPath').addEventListener('click', runXPath);
+    window.runSampleXPath = function (expr) {
+        document.getElementById('xpathInput').value = expr;
+        runXPath();
+    };
+})();
+</script>
+}
