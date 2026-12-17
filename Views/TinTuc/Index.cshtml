@@ -1,0 +1,49 @@
+@model List<TinTuc>
+@{
+    ViewData["Title"] = "Tin tức nông nghiệp sạch";
+    var keyword = ViewBag.Keyword as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 fw-bold text-success mb-1"><i class="bi bi-newspaper me-2"></i>Tin Tức Nông Nghiệp Sạch</h1>
+        <p class="text-muted small mb-0">Cập nhật câu chuyện nông sản Việt, tiêu chuẩn VietGAP &amp; chuyển đổi số XML.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="RssFeed" class="btn btn-warning btn-sm rounded-pill text-dark fw-semibold">
+            <i class="bi bi-rss-fill me-1"></i>Trang đọc RSS 2.0
+        </a>
+        <a asp-controller="XmlStudio" asp-action="XsltReport" asp-route-type="TinTuc" asp-route-keyword="@keyword" target="_blank" class="btn btn-outline-success btn-sm rounded-pill">
+            <i class="bi bi-file-earmark-code me-1"></i>Báo cáo TinTuc.xslt
+        </a>
+    </div>
+</div>
+
+<form method="get" class="mb-4">
+    <div class="input-group shadow-sm rounded-pill overflow-hidden">
+        <input type="text" name="keyword" value="@keyword" class="form-control border-0 ps-4" placeholder="Tìm bài viết theo tiêu đề, nội dung (VD: ST25, Đà Lạt, XML)..." />
+        <button class="btn btn-organic px-4" type="submit"><i class="bi bi-search me-1"></i>Tìm tin</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    @foreach (var tin in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                <img src="@tin.HinhAnh" alt="@tin.TieuDe" class="card-img-top" style="aspect-ratio:16/9;object-fit:cover;" />
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between small text-muted mb-2">
+                        <span class="badge bg-success-subtle text-success">@tin.MaTin</span>
+                        <span><i class="bi bi-calendar3 me-1"></i>@tin.NgayDang.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <h5 class="fw-bold">@tin.TieuDe</h5>
+                    <p class="text-muted small flex-grow-1">@tin.TomTat</p>
+                    <a asp-action="Details" asp-route-id="@tin.MaTin" class="btn btn-sm btn-outline-success rounded-pill align-self-start">
+                        Đọc chi tiết <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

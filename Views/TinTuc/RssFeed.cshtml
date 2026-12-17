@@ -1,0 +1,68 @@
+@model List<RssFeedItem>
+@{
+    ViewData["Title"] = "Trình đọc nguồn cấp RSS 2.0 XML";
+    var feedType = ViewBag.FeedType as string ?? "all";
+    var rssUrl = ViewBag.RssUrl as string ?? "/rss";
+    var rawRssXml = ViewBag.RawRssXml as string ?? "";
+}
+
+<div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+    <div class="p-4 text-white" style="background:linear-gradient(135deg,#b45309,#f59e0b);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1"><i class="bi bi-rss-fill me-2"></i>Nguồn Cấp Tin RSS 2.0 XML</h1>
+                <p class="mb-0 opacity-90 small">Đọc trực tiếp luồng RSS 2.0 được tổng hợp động từ <code>NongSan.xml</code> &amp; <code>TinTuc.xml</code> tại endpoint <code>/rss</code>.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="@rssUrl" target="_blank" class="btn btn-light fw-bold rounded-pill text-dark">
+                    <i class="bi bi-code-slash me-1"></i>Mở Raw RSS XML (/rss)
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light">
+        <div class="btn-group" role="group">
+            <a asp-action="RssFeed" asp-route-type="all" class="btn btn-sm @(feedType == "all" ? "btn-success" : "btn-outline-success")">Tất cả (@Model.Count)</a>
+            <a asp-action="RssFeed" asp-route-type="tintuc" class="btn btn-sm @(feedType == "tintuc" ? "btn-success" : "btn-outline-success")">Chỉ Tin nông nghiệp</a>
+            <a asp-action="RssFeed" asp-route-type="nongsan" class="btn btn-sm @(feedType == "nongsan" ? "btn-success" : "btn-outline-success")">Chỉ Nông sản mới</a>
+        </div>
+        <div class="input-group input-group-sm" style="max-width:420px;">
+            <span class="input-group-text bg-white fw-semibold">RSS URL</span>
+            <input type="text" id="rssUrlBox" class="form-control font-monospace" value="@rssUrl" readonly />
+            <button type="button" class="btn btn-outline-success" onclick="navigator.clipboard.writeText(document.getElementById('rssUrlBox').value); this.textContent='Đã sao chép!';">
+                Sao chép
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-list-ul me-1"></i>Danh sách bản tin đọc từ RSS 2.0 (@Model.Count mục)</h5>
+        <div class="d-flex flex-column gap-3">
+            @foreach (var item in Model)
+            {
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-warning-subtle text-warning-emphasis">@item.Category</span>
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>@item.PubDate</small>
+                        </div>
+                        <h6 class="fw-bold mb-1">
+                            <a href="@item.Link" class="text-success text-decoration-none">@item.Title</a>
+                        </h6>
+                        <p class="small text-muted mb-2">@item.Description</p>
+                        <a href="@item.Link" class="small fw-semibold text-success text-decoration-none">
+                            Xem nội dung gốc <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-filetype-xml me-1"></i>Mã nguồn RSS 2.0 XML trực tiếp</h5>
+        <pre class="xsd-code-viewer" style="height:640px;color:#fde68a;">@rawRssXml</pre>
+    </div>
+</div>

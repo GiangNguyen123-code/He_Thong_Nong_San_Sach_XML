@@ -1,0 +1,57 @@
+@model TinTuc
+@{
+    ViewData["Title"] = Model.TieuDe;
+    var others = ViewBag.OtherNews as List<TinTuc> ?? new List<TinTuc>();
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-controller="TinTuc" asp-action="Index">Tin tức</a></li>
+        <li class="breadcrumb-item active">@Model.MaTin</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <article class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <img src="@Model.HinhAnh" alt="@Model.TieuDe" class="w-100" style="max-height:380px;object-fit:cover;" />
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-2 small text-muted">
+                    <span class="badge bg-success">@Model.MaTin</span>
+                    <span><i class="bi bi-calendar-event me-1"></i>Đăng ngày @Model.NgayDang.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <h1 class="h2 fw-bold text-dark mb-3">@Model.TieuDe</h1>
+                <div class="p-3 bg-success-subtle bg-opacity-50 border-start border-4 border-success rounded-end mb-4 fst-italic">
+                    @Model.TomTat
+                </div>
+                <div class="lh-lg fs-6 text-secondary" style="white-space:pre-line;">@Model.NoiDung</div>
+                <hr class="my-4" />
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill btn-sm"><i class="bi bi-arrow-left me-1"></i>Danh sách tin tức</a>
+                    <a asp-controller="XmlStudio" asp-action="XsltReport" asp-route-type="TinTuc" asp-route-keyword="@Model.MaTin" target="_blank" class="btn btn-outline-success rounded-pill btn-sm">
+                        <i class="bi bi-filetype-xml me-1"></i>Xem bản tin qua XSLT
+                    </a>
+                    <a href="/rss" target="_blank" class="btn btn-warning rounded-pill btn-sm text-dark fw-semibold">
+                        <i class="bi bi-rss-fill me-1"></i>RSS 2.0 XML
+                    </a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold text-success mb-3">Bài viết khác</h5>
+            <div class="d-flex flex-column gap-3">
+                @foreach (var item in others)
+                {
+                    <a asp-action="Details" asp-route-id="@item.MaTin" class="text-decoration-none text-dark border-bottom pb-3">
+                        <div class="small text-success fw-semibold">@item.NgayDang.ToString("dd/MM/yyyy")</div>
+                        <div class="fw-bold">@item.TieuDe</div>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
