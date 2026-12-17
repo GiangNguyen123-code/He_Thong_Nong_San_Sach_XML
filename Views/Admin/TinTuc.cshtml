@@ -1,0 +1,130 @@
+@model List<TinTuc>
+@{
+    ViewData["Title"] = "Quản lý Tin tức";
+    var edit = ViewBag.EditItem as TinTuc;
+    var gallery = ViewBag.NewsGallery as List<string> ?? new List<string>();
+    var currentImg = edit?.HinhAnh ?? "/images/news/tin-cong-nghe-xml.svg";
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <partial name="_AdminNav" />
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold text-success mb-0"><i class="bi bi-newspaper me-2"></i>Quản Lý Tin Tức</h2>
+            <a asp-controller="XmlStudio" asp-action="XsltReport" asp-route-type="TinTuc" target="_blank" class="btn btn-sm btn-outline-success rounded-pill">
+                <i class="bi bi-file-earmark-code me-1"></i>Báo cáo XSLT
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">@(edit == null ? "Thêm bài viết mới" : $"Cập nhật bài viết: {edit.MaTin}")</h6>
+                <form asp-action="SaveTinTuc" method="post" enctype="multipart/form-data" class="row g-3">
+                    <input type="hidden" name="imageBase64" id="newsImageBase64" />
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Mã tin *</label>
+                        <input name="MaTin" value="@edit?.MaTin" class="form-control" required readonly="@(edit != null)" placeholder="VD: TIN06" />
+                    </div>
+                    <div class="col-md-9">
+                        <label class="form-label small fw-semibold">Tiêu đề *</label>
+                        <input name="TieuDe" value="@edit?.TieuDe" class="form-control" required placeholder="Tiêu đề bài viết..." />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Hình ảnh bìa</label>
+                        <div class="d-flex flex-wrap align-items-center gap-3 p-2 border rounded-3 bg-light">
+                            <img id="newsImgPreview" src="@currentImg" alt="Preview" class="rounded-3 border bg-white" style="width:96px;height:56px;object-fit:cover;" />
+                            <div class="flex-grow-1">
+                                <div class="input-group input-group-sm mb-2">
+                                    <input name="HinhAnh" id="newsImgPath" value="@currentImg" class="form-control" />
+                                    <button type="button" class="btn btn-outline-success" data-bs-toggle="collapse" data-bs-target="#newsGalleryCollapse">
+                                        <i class="bi bi-images me-1"></i>Chọn ảnh sẵn
+                                    </button>
+                                </div>
+                                <div id="newsDropZone" tabindex="0" class="image-drop-zone small text-muted">
+                                    <i class="bi bi-cloud-arrow-up text-success me-1"></i>
+                                    Kéo thả ảnh, bấm vào khung rồi <strong>Ctrl+V</strong> để dán ảnh, hoặc
+                                    <label class="text-success fw-semibold text-decoration-underline mb-0" style="cursor:pointer;">
+                                        chọn file
+                                        <input type="file" name="imageFile" id="newsFileInput" class="d-none" accept=".jpg,.jpeg,.png,.webp,.svg" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="collapse mt-2" id="newsGalleryCollapse">
+                            <div class="border rounded-3 p-2 bg-white">
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var img in gallery)
+                                    {
+                                        <button type="button" class="btn p-1 border rounded-3 gallery-thumb-btn" onclick="selectGalleryImg('news', '@img')">
+                                            <img src="@img" alt="" style="width:84px;height:48px;object-fit:cover;border-radius:6px;" />
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Tóm tắt *</label>
+                        <input name="TomTat" value="@edit?.TomTat" class="form-control" required placeholder="Đoạn tóm tắt ngắn cho bài viết và RSS..." />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Nội dung chi tiết *</label>
+                        <textarea name="NoiDung" rows="4" class="form-control" required>@edit?.NoiDung</textarea>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-organic rounded-pill px-4"><i class="bi bi-save me-1"></i>Lưu &amp; Đồng bộ XML</button>
+                        @if (edit != null)
+                        {
+                            <a asp-action="TinTuc" class="btn btn-outline-secondary rounded-pill">Hủy sửa</a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 small">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Mã</th>
+                            <th>Tiêu đề &amp; Tóm tắt</th>
+                            <th>Ngày đăng</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td><code>@t.MaTin</code></td>
+                                <td>
+                                    <div class="fw-bold">@t.TieuDe</div>
+                                    <div class="text-muted line-clamp-1">@t.TomTat</div>
+                                </td>
+                                <td class="text-nowrap">@t.NgayDang.ToString("dd/MM/yyyy")</td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-action="TinTuc" asp-route-editId="@t.MaTin" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                    <form asp-action="DeleteTinTuc" asp-route-id="@t.MaTin" method="post" class="d-inline" onsubmit="return confirm('Xóa bài viết @t.MaTin?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    initAdminImagePicker('news');
+</script>
+}

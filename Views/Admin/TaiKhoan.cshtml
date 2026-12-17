@@ -1,0 +1,100 @@
+@model List<TaiKhoan>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản";
+    var edit = ViewBag.EditItem as TaiKhoan;
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <partial name="_AdminNav" />
+    </div>
+    <div class="col-lg-9">
+        <h2 class="h4 fw-bold text-success mb-3"><i class="bi bi-people me-2"></i>Quản Lý Tài Khoản (SQL Server ↔ TaiKhoan.xml)</h2>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">@(edit == null ? "Thêm tài khoản mới" : $"Cập nhật tài khoản: {edit.TenDangNhap}")</h6>
+                <form asp-action="SaveTaiKhoan" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Tên đăng nhập *</label>
+                        <input name="TenDangNhap" value="@edit?.TenDangNhap" class="form-control" required readonly="@(edit != null)" placeholder="VD: khachhang3" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Mật khẩu *</label>
+                        <input name="MatKhau" value="@(edit?.MatKhau ?? "123456")" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Quyền *</label>
+                        <select name="Quyen" class="form-select">
+                            <option value="KhachHang" selected="@(edit?.Quyen == "KhachHang")">KhachHang</option>
+                            <option value="Admin" selected="@(edit?.Quyen == "Admin")">Admin</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Họ và tên *</label>
+                        <input name="HoTen" value="@edit?.HoTen" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Email *</label>
+                        <input name="Email" type="email" value="@edit?.Email" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Số điện thoại *</label>
+                        <input name="SDT" value="@edit?.SDT" class="form-control" required pattern="0[0-9]{8,11}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Địa chỉ</label>
+                        <input name="DiaChi" value="@edit?.DiaChi" class="form-control" />
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-organic rounded-pill px-4"><i class="bi bi-save me-1"></i>Lưu &amp; Đồng bộ TaiKhoan.xml</button>
+                        @if (edit != null)
+                        {
+                            <a asp-action="TaiKhoan" class="btn btn-outline-secondary rounded-pill">Hủy sửa</a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 small">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Tài khoản</th>
+                            <th>Họ tên</th>
+                            <th>Liên hệ</th>
+                            <th>Quyền</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tk in Model)
+                        {
+                            <tr>
+                                <td><code>@tk.TenDangNhap</code></td>
+                                <td class="fw-bold">@tk.HoTen</td>
+                                <td>
+                                    <div>@tk.Email</div>
+                                    <div class="text-muted">@tk.SDT • @tk.DiaChi</div>
+                                </td>
+                                <td>
+                                    <span class="badge @(tk.Quyen == "Admin" ? "bg-warning text-dark" : "bg-success-subtle text-success")">@tk.Quyen</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-action="TaiKhoan" asp-route-editId="@tk.TenDangNhap" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                    <form asp-action="DeleteTaiKhoan" asp-route-id="@tk.TenDangNhap" method="post" class="d-inline" onsubmit="return confirm('Xóa tài khoản @tk.TenDangNhap?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

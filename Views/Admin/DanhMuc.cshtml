@@ -1,0 +1,74 @@
+@model List<DanhMuc>
+@{
+    ViewData["Title"] = "Quản lý Danh mục";
+    var edit = ViewBag.EditItem as DanhMuc;
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <partial name="_AdminNav" />
+    </div>
+    <div class="col-lg-9">
+        <h2 class="h4 fw-bold text-success mb-3"><i class="bi bi-tags me-2"></i>Quản Lý Danh Mục (SQL Server ↔ DanhMuc.xml)</h2>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">@(edit == null ? "Thêm danh mục mới" : $"Cập nhật danh mục: {edit.MaDM}")</h6>
+                <form asp-action="SaveDanhMuc" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Mã danh mục *</label>
+                        <input name="MaDM" value="@edit?.MaDM" class="form-control" required readonly="@(edit != null)" placeholder="VD: DM06" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Tên danh mục *</label>
+                        <input name="TenDM" value="@edit?.TenDM" class="form-control" required placeholder="VD: Hải sản khô miền Trung" />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small fw-semibold">Mô tả</label>
+                        <input name="MoTa" value="@edit?.MoTa" class="form-control" placeholder="Mô tả ngắn danh mục..." />
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-organic rounded-pill px-4"><i class="bi bi-save me-1"></i>Lưu &amp; Đồng bộ XML</button>
+                        @if (edit != null)
+                        {
+                            <a asp-action="DanhMuc" class="btn btn-outline-secondary rounded-pill">Hủy sửa</a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Mã DM</th>
+                            <th>Tên danh mục</th>
+                            <th>Mô tả</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dm in Model)
+                        {
+                            <tr>
+                                <td><code>@dm.MaDM</code></td>
+                                <td class="fw-bold">@dm.TenDM</td>
+                                <td class="small text-muted">@dm.MoTa</td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-action="DanhMuc" asp-route-editId="@dm.MaDM" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                    <form asp-action="DeleteDanhMuc" asp-route-id="@dm.MaDM" method="post" class="d-inline" onsubmit="return confirm('Xóa danh mục @dm.MaDM?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

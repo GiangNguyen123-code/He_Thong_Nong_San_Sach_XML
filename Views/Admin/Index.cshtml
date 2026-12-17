@@ -1,0 +1,126 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Quản trị hệ thống (Admin)";
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <partial name="_AdminNav" />
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="h3 fw-bold text-success mb-0">Bảng Điều Khiển Quản Trị (Admin)</h1>
+                <small class="text-muted">Mọi thao tác CRUD tại đây đều tự động cập nhật SQL Server và đồng bộ XML trong <code>wwwroot/xml_data/</code>.</small>
+            </div>
+            <form asp-controller="XmlStudio" asp-action="ExportDbToXml" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="entity" value="ALL" />
+                <button type="submit" class="btn btn-organic btn-sm rounded-pill px-3">
+                    <i class="bi bi-arrow-repeat me-1"></i>Đồng bộ toàn bộ DB → XML
+                </button>
+            </form>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm rounded-4 p-3 border-start border-4 border-success">
+                    <div class="small text-muted">Nông sản</div>
+                    <div class="fs-3 fw-bold text-success">@Model.TongNongSan</div>
+                    <div class="small text-muted">@Model.TongDanhMuc danh mục</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm rounded-4 p-3 border-start border-4 border-warning">
+                    <div class="small text-muted">Đơn hàng</div>
+                    <div class="fs-3 fw-bold text-warning-emphasis">@Model.TongDonHang</div>
+                    <div class="small text-danger">@Model.DonChoXacNhan đơn chờ xác nhận</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm rounded-4 p-3 border-start border-4 border-primary">
+                    <div class="small text-muted">Doanh thu hoàn thành</div>
+                    <div class="fs-4 fw-bold text-primary">@Model.DoanhThuHoanThanh.ToString("N0")đ</div>
+                    <div class="small text-muted">Đơn trạng thái HoanThanh</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm rounded-4 p-3 border-start border-4 border-info">
+                    <div class="small text-muted">Tài khoản &amp; Tin tức</div>
+                    <div class="fs-3 fw-bold text-info-emphasis">@Model.TongTaiKhoan / @Model.TongTinTuc</div>
+                    <div class="small text-muted">Người dùng / Bài viết</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trạng thái file XML đồng bộ -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-success mb-0"><i class="bi bi-filetype-xml me-2"></i>Trạng thái tệp dữ liệu XML &amp; Lược đồ XSD</h6>
+                <a asp-controller="XmlStudio" asp-action="Index" class="btn btn-sm btn-outline-success rounded-pill">Mở XML Studio</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Thực thể</th>
+                            <th>File XML</th>
+                            <th>Lược đồ XSD</th>
+                            <th>Dung lượng</th>
+                            <th>Cập nhật gần nhất</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in Model.XmlStatuses)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@s.DisplayName</td>
+                                <td><span class="badge @(s.XmlExists ? "bg-success-subtle text-success" : "bg-danger")">@s.XmlFileName</span></td>
+                                <td><span class="badge @(s.XsdExists ? "bg-primary-subtle text-primary" : "bg-danger")">@s.XsdFileName</span></td>
+                                <td>@((s.SizeBytes / 1024.0).ToString("0.00")) KB</td>
+                                <td>@(s.LastUpdated?.ToString("dd/MM/yyyy HH:mm:ss") ?? "-")</td>
+                                <td class="text-end">
+                                    <a asp-controller="XmlStudio" asp-action="Index" asp-route-entity="@s.EntityKey" class="btn btn-xs btn-outline-success py-0 px-2">Kiểm định</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Đơn hàng gần nhất -->
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-success mb-0"><i class="bi bi-clock-history me-2"></i>Đơn hàng mới nhất</h6>
+                <a asp-action="DonHang" class="btn btn-sm btn-outline-success rounded-pill">Quản lý tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mã ĐH</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th class="text-end">Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dh in Model.DonHangMoiNhat)
+                        {
+                            <tr>
+                                <td><strong>@dh.MaDH</strong></td>
+                                <td>@dh.HoTenKhach (@dh.TenDangNhap)</td>
+                                <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="text-end fw-bold text-success">@dh.TongTien.ToString("N0")đ</td>
+                                <td><span class="badge bg-secondary">@dh.TrangThai</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

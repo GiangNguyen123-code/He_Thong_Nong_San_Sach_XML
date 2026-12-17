@@ -1,0 +1,176 @@
+@model List<NongSan>
+@{
+    ViewData["Title"] = "Quản lý Nông sản";
+    var edit = ViewBag.EditItem as NongSan;
+    var danhMucs = ViewBag.DanhMucs as List<DanhMuc> ?? new List<DanhMuc>();
+    var gallery = ViewBag.ProductGallery as List<string> ?? new List<string>();
+    var currentImg = edit?.HinhAnh ?? "/images/products/default.svg";
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <partial name="_AdminNav" />
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold text-success mb-0"><i class="bi bi-basket2 me-2"></i>Quản Lý Nông Sản</h2>
+            <a asp-controller="XmlStudio" asp-action="XsltReport" asp-route-type="NongSan" target="_blank" class="btn btn-sm btn-outline-success rounded-pill">
+                <i class="bi bi-file-earmark-code me-1"></i>Báo cáo XSLT
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">@(edit == null ? "Thêm nông sản mới" : $"Cập nhật: {edit.MaNS} - {edit.TenNS}")</h6>
+                <form asp-action="SaveNongSan" method="post" enctype="multipart/form-data" class="row g-3">
+                    <input type="hidden" name="imageBase64" id="prodImageBase64" />
+
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Mã nông sản *</label>
+                        <input name="MaNS" value="@edit?.MaNS" class="form-control" required readonly="@(edit != null)" placeholder="VD: NS16" />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small fw-semibold">Tên nông sản *</label>
+                        <input name="TenNS" value="@edit?.TenNS" class="form-control" required placeholder="VD: Bơ Sáp Đắk Lắk" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Danh mục *</label>
+                        <select name="MaDM" class="form-select" required>
+                            @foreach (var dm in danhMucs)
+                            {
+                                <option value="@dm.MaDM" selected="@(edit?.MaDM == dm.MaDM)">@dm.MaDM - @dm.TenDM</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Đơn vị tính *</label>
+                        <input name="DonViTinh" value="@(edit?.DonViTinh ?? "Kg")" class="form-control" required placeholder="Kg / Hộp 500g" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Giá bán (VNĐ) *</label>
+                        <input name="GiaBan" type="number" value="@(edit?.GiaBan ?? 50000)" min="1000" step="1000" class="form-control" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Tồn kho *</label>
+                        <input name="SoLuongTon" type="number" value="@(edit?.SoLuongTon ?? 50)" min="0" class="form-control" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Lượt bán</label>
+                        <input name="LuotBan" type="number" value="@(edit?.LuotBan ?? 0)" min="0" class="form-control" />
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" name="DangBan" value="true" checked="@(edit?.DangBan ?? true)" id="chkDangBan" />
+                            <label class="form-check-label small fw-semibold" for="chkDangBan">Đang bán</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Xuất xứ *</label>
+                        <input name="XuatXu" value="@edit?.XuatXu" class="form-control" required placeholder="VD: Đà Lạt, Lâm Đồng" />
+                    </div>
+
+                    <!-- Khối chọn hình ảnh linh hoạt: Thư viện sẵn / Kéo thả / Dán Ctrl+V / URL / File -->
+                    <div class="col-md-8">
+                        <label class="form-label small fw-semibold">Hình ảnh sản phẩm</label>
+                        <div class="d-flex flex-wrap align-items-center gap-3 p-2 border rounded-3 bg-light">
+                            <img id="prodImgPreview" src="@currentImg" alt="Preview" class="rounded-3 border bg-white" style="width:86px;height:62px;object-fit:cover;" />
+                            <div class="flex-grow-1">
+                                <div class="input-group input-group-sm mb-2">
+                                    <input name="HinhAnh" id="prodImgPath" value="@currentImg" class="form-control" placeholder="/images/products/default.svg hoặc dán link ảnh" />
+                                    <button type="button" class="btn btn-outline-success" data-bs-toggle="collapse" data-bs-target="#prodGalleryCollapse">
+                                        <i class="bi bi-images me-1"></i>Chọn ảnh sẵn
+                                    </button>
+                                </div>
+                                <div id="prodDropZone" tabindex="0" class="image-drop-zone small text-muted">
+                                    <i class="bi bi-cloud-arrow-up text-success me-1"></i>
+                                    Kéo thả ảnh vào đây, bấm vào khung rồi <strong>Ctrl+V</strong> để dán ảnh, hoặc
+                                    <label class="text-success fw-semibold text-decoration-underline mb-0" style="cursor:pointer;">
+                                        chọn file
+                                        <input type="file" name="imageFile" id="prodFileInput" class="d-none" accept=".jpg,.jpeg,.png,.webp,.svg" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="collapse mt-2" id="prodGalleryCollapse">
+                            <div class="border rounded-3 p-2 bg-white">
+                                <div class="small fw-semibold text-success mb-2">Chọn nhanh từ thư viện ảnh có sẵn (không cần mở hộp thoại Windows):</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var img in gallery)
+                                    {
+                                        <button type="button" class="btn p-1 border rounded-3 gallery-thumb-btn" onclick="selectGalleryImg('prod', '@img')" title="@img">
+                                            <img src="@img" alt="" style="width:64px;height:46px;object-fit:cover;border-radius:6px;" />
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Mô tả chi tiết</label>
+                        <textarea name="MoTa" rows="2" class="form-control" placeholder="Mô tả ngắn gọn đặc điểm nông sản...">@edit?.MoTa</textarea>
+                    </div>
+
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-organic rounded-pill px-4"><i class="bi bi-save me-1"></i>Lưu &amp; Đồng bộ XML</button>
+                        @if (edit != null)
+                        {
+                            <a asp-action="NongSan" class="btn btn-outline-secondary rounded-pill">Hủy sửa</a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Mã / Tên nông sản</th>
+                            <th>Danh mục</th>
+                            <th class="text-end">Giá bán</th>
+                            <th class="text-center">Tồn / Bán</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ns in Model)
+                        {
+                            <tr>
+                                <td><img src="@ns.HinhAnh" alt="@ns.TenNS" class="rounded" style="width:52px;height:40px;object-fit:cover;" /></td>
+                                <td>
+                                    <div class="fw-bold">@ns.TenNS</div>
+                                    <div class="text-muted"><code>@ns.MaNS</code> • @ns.XuatXu • @ns.DonViTinh</div>
+                                </td>
+                                <td><span class="badge bg-success-subtle text-success">@ns.MaDM</span></td>
+                                <td class="text-end fw-bold text-success">@ns.GiaBan.ToString("N0")đ</td>
+                                <td class="text-center">@ns.SoLuongTon / <strong>@ns.LuotBan</strong></td>
+                                <td>
+                                    <span class="badge @(ns.DangBan ? "bg-success" : "bg-secondary")">@(ns.DangBan ? "Đang bán" : "Ngừng")</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-action="NongSan" asp-route-editId="@ns.MaNS" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                    <form asp-action="DeleteNongSan" asp-route-id="@ns.MaNS" method="post" class="d-inline" onsubmit="return confirm('Xóa nông sản @ns.MaNS?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    initAdminImagePicker('prod');
+</script>
+}
