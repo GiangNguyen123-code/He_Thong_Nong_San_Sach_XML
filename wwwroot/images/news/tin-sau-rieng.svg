@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="nbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#854d0e"/>
+      <stop offset="100%" stop-color="#65a30d"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="20" fill="url(#nbg)"/>
+  <circle cx="560" cy="65" r="110" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="80" cy="310" r="95" fill="#ffffff" fill-opacity="0.1"/>
+  <rect x="36" y="34" width="210" height="34" rx="17" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="141" y="56" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">MIỆT VƯỜN MIỀN TÂY</text>
+  <text x="36" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Mùa Sầu Riêng Ri6</text>
+  <text x="36" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#ecfdf5">Bí quyết chọn sầu riêng chín cây cơm vàng hạt lép</text>
+  <rect x="36" y="274" width="568" height="48" rx="12" fill="#000000" fill-opacity="0.18"/>
+  <text x="56" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#d1fae5">Nông Sản Sạch XML • Bản tin Nông Nghiệp &amp; RSS 2.0 • Nhóm 15</text>
+</svg>

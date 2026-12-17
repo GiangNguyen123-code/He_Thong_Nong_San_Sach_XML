@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDanhMuc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="DanhMuc.xsd">
+  <DanhMuc>
+    <MaDM>DM01</MaDM>
+    <TenDM>Rau củ Đà Lạt</TenDM>
+    <MoTa>Rau củ quả sạch canh tác chuẩn VietGAP &amp; hữu cơ tại cao nguyên Đà Lạt - Lâm Đồng.</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDM>DM02</MaDM>
+    <TenDM>Trái cây miền Tây</TenDM>
+    <MoTa>Trái cây miệt vườn tươi ngon chín cây từ Tiền Giang, Bến Tre, Cần Thơ, Vĩnh Long.</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDM>DM03</MaDM>
+    <TenDM>Gạo &amp; Ngũ cốc đặc sản</TenDM>
+    <MoTa>Các loại gạo thơm thượng hạng Việt Nam như Gạo ST25 Sóc Trăng, Gạo nếp cái hoa vàng.</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDM>DM04</MaDM>
+    <TenDM>Cà phê &amp; Trà Tây Nguyên</TenDM>
+    <MoTa>Cà phê hạt rang mộc nguyên chất Cầu Đất, Buôn Ma Thuột và trà Ô Long Bảo Lộc.</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDM>DM05</MaDM>
+    <TenDM>Đặc sản vùng miền &amp; Mật ong</TenDM>
+    <MoTa>Mật ong hoa cà phê nguyên chất Đắk Lắk, hạt điều rang củi Bình Phước, macca Đắk Nông.</MoTa>
+  </DanhMuc>
+</DanhSachDanhMuc>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDonHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="DonHang.xsd">
+  <DonHang>
+    <MaDH>DH005</MaDH>
+    <TenDangNhap>khachhang1</TenDangNhap>
+    <HoTenKhach>Trần Minh Anh</HoTenKhach>
+    <NgayDat>2026-12-08T16:25:50</NgayDat>
+    <TongTien>1142000</TongTien>
+    <DiaChiGiao>120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <TrangThai>DaHuy</TrangThai>
+    <ChiTietDonHangs>
+      <ChiTietDonHang>
+        <MaNS>NS01</MaNS>
+        <TenNS>Dâu Tây New Zealand Đà Lạt</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>165000</DonGia>
+        <ThanhTien>165000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS05</MaNS>
+        <TenNS>Sầu Riêng Ri6 Cơm Vàng Hạt Lép</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>145000</DonGia>
+        <ThanhTien>145000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS06</MaNS>
+        <TenNS>Xoài Cát Hòa Lộc Loại 1</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>85000</DonGia>
+        <ThanhTien>85000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS07</MaNS>
+        <TenNS>Bưởi Da Xanh Ruột Hồng Bến Tre</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>72000</DonGia>
+        <ThanhTien>72000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS09</MaNS>
+        <TenNS>Gạo ST25 Ông Cua Chính Hãng</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>195000</DonGia>
+        <ThanhTien>195000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS11</MaNS>
+        <TenNS>Cà Phê Arabica Cầu Đất Rang Mộc</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>185000</DonGia>
+        <ThanhTien>185000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS12</MaNS>
+        <TenNS>Cà Phê Robusta Honey Buôn Ma Thuột</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>140000</DonGia>
+        <ThanhTien>140000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS14</MaNS>
+        <TenNS>Mật Ong Hoa Cà Phê Nguyên Chất</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>155000</DonGia>
+        <ThanhTien>155000</ThanhTien>
+      </ChiTietDonHang>
+    </ChiTietDonHangs>
+  </DonHang>
+  <DonHang>
+    <MaDH>DH003</MaDH>
+    <TenDangNhap>khachhang1</TenDangNhap>
+    <HoTenKhach>Trần Minh Anh</HoTenKhach>
+    <NgayDat>2026-12-04T10:20:00</NgayDat>
+    <TongTien>360000</TongTien>
+    <DiaChiGiao>120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <TrangThai>DangGiao</TrangThai>
+    <ChiTietDonHangs>
+      <ChiTietDonHang>
+        <MaNS>NS11</MaNS>
+        <TenNS>Cà Phê Arabica Cầu Đất Rang Mộc</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>185000</DonGia>
+        <ThanhTien>185000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS15</MaNS>
+        <TenNS>Hạt Điều Rang Củi Vỏ Lụa Bình Phước</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>175000</DonGia>
+        <ThanhTien>175000</ThanhTien>
+      </ChiTietDonHang>
+    </ChiTietDonHangs>
+  </DonHang>
+  <DonHang>
+    <MaDH>DH004</MaDH>
+    <TenDangNhap>khachhang2</TenDangNhap>
+    <HoTenKhach>Lê Quốc Bảo</HoTenKhach>
+    <NgayDat>2026-12-02T16:45:00</NgayDat>
+    <TongTien>175000</TongTien>
+    <DiaChiGiao>25 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChiGiao>
+    <TrangThai>DaHuy</TrangThai>
+    <ChiTietDonHangs>
+      <ChiTietDonHang>
+        <MaNS>NS15</MaNS>
+        <TenNS>Hạt Điều Rang Củi Vỏ Lụa Bình Phước</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>175000</DonGia>
+        <ThanhTien>175000</ThanhTien>
+      </ChiTietDonHang>
+    </ChiTietDonHangs>
+  </DonHang>
+  <DonHang>
+    <MaDH>DH002</MaDH>
+    <TenDangNhap>khachhang2</TenDangNhap>
+    <HoTenKhach>Lê Quốc Bảo</HoTenKhach>
+    <NgayDat>2026-12-01T14:30:00</NgayDat>
+    <TongTien>485000</TongTien>
+    <DiaChiGiao>25 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChiGiao>
+    <TrangThai>DangGiao</TrangThai>
+    <ChiTietDonHangs>
+      <ChiTietDonHang>
+        <MaNS>NS05</MaNS>
+        <TenNS>Sầu Riêng Ri6 Cơm Vàng Hạt Lép</TenNS>
+        <SoLuong>2</SoLuong>
+        <DonGia>145000</DonGia>
+        <ThanhTien>290000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS09</MaNS>
+        <TenNS>Gạo ST25 Ông Cua Chính Hãng</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>195000</DonGia>
+        <ThanhTien>195000</ThanhTien>
+      </ChiTietDonHang>
+    </ChiTietDonHangs>
+  </DonHang>
+  <DonHang>
+    <MaDH>DH001</MaDH>
+    <TenDangNhap>khachhang1</TenDangNhap>
+    <HoTenKhach>Trần Minh Anh</HoTenKhach>
+    <NgayDat>2026-11-28T09:15:00</NgayDat>
+    <TongTien>555000</TongTien>
+    <DiaChiGiao>120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <TrangThai>HoanThanh</TrangThai>
+    <ChiTietDonHangs>
+      <ChiTietDonHang>
+        <MaNS>NS01</MaNS>
+        <TenNS>Dâu Tây New Zealand Đà Lạt</TenNS>
+        <SoLuong>1</SoLuong>
+        <DonGia>165000</DonGia>
+        <ThanhTien>165000</ThanhTien>
+      </ChiTietDonHang>
+      <ChiTietDonHang>
+        <MaNS>NS09</MaNS>
+        <TenNS>Gạo ST25 Ông Cua Chính Hãng</TenNS>
+        <SoLuong>2</SoLuong>
+        <DonGia>195000</DonGia>
+        <ThanhTien>390000</ThanhTien>
+      </ChiTietDonHang>
+    </ChiTietDonHangs>
+  </DonHang>
+</DanhSachDonHang>

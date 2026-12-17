@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachNongSan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="NongSan.xsd">
+  <NongSan>
+    <MaNS>NS01</MaNS>
+    <TenNS>Dâu Tây New Zealand Đà Lạt</TenNS>
+    <MaDM>DM01</MaDM>
+    <TenDM>Rau củ Đà Lạt</TenDM>
+    <DonViTinh>Hộp 500g</DonViTinh>
+    <GiaBan>165000</GiaBan>
+    <SoLuongTon>45</SoLuongTon>
+    <XuatXu>Đà Lạt, Lâm Đồng</XuatXu>
+    <MoTa>Dâu tây giống New Zealand trồng giá thể trong nhà kính chuẩn VietGAP tại Đà Lạt. Quả to đều, màu đỏ tươi, vị ngọt thanh giòn mọng, thu hoạch sáng sớm mỗi ngày.</MoTa>
+    <HinhAnh>/images/products/dau-tay-dalat.svg</HinhAnh>
+    <LuotBan>312</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS02</MaNS>
+    <TenNS>Cà Chua Bi Hữu Cơ Đà Lạt</TenNS>
+    <MaDM>DM01</MaDM>
+    <TenDM>Rau củ Đà Lạt</TenDM>
+    <DonViTinh>Hộp 500g</DonViTinh>
+    <GiaBan>48000</GiaBan>
+    <SoLuongTon>80</SoLuongTon>
+    <XuatXu>Đà Lạt, Lâm Đồng</XuatXu>
+    <MoTa>Cà chua bi chùm chín mọng trồng hoàn toàn bằng phân hữu cơ vi sinh, không thuốc bảo vệ thực vật, thích hợp ăn sống, làm salad và ép nước.</MoTa>
+    <HinhAnh>/images/products/ca-chua-bi.svg</HinhAnh>
+    <LuotBan>195</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS03</MaNS>
+    <TenNS>Bông Cải Xanh Baby Đà Lạt</TenNS>
+    <MaDM>DM01</MaDM>
+    <TenDM>Rau củ Đà Lạt</TenDM>
+    <DonViTinh>Kg</DonViTinh>
+    <GiaBan>55000</GiaBan>
+    <SoLuongTon>65</SoLuongTon>
+    <XuatXu>Đơn Dương, Lâm Đồng</XuatXu>
+    <MoTa>Bông cải xanh tươi giòn, giàu vitamin C và chất xơ, thu hoạch tại nông trại Đơn Dương và bảo quản lạnh xuyên suốt đến tay người tiêu dùng.</MoTa>
+    <HinhAnh>/images/products/bong-cai-xanh.svg</HinhAnh>
+    <LuotBan>160</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS04</MaNS>
+    <TenNS>Khoai Lang Mật Tà Nung</TenNS>
+    <MaDM>DM01</MaDM>
+    <TenDM>Rau củ Đà Lạt</TenDM>
+    <DonViTinh>Kg</DonViTinh>
+    <GiaBan>38000</GiaBan>
+    <SoLuongTon>120</SoLuongTon>
+    <XuatXu>Tà Nung, Đà Lạt</XuatXu>
+    <MoTa>Khoai lang mật trồng trên đất đỏ bazan Tà Nung, khi nướng chảy mật vàng óng, vị ngọt đậm và bùi thơm đặc trưng.</MoTa>
+    <HinhAnh>/images/products/khoai-lang-mat.svg</HinhAnh>
+    <LuotBan>240</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS05</MaNS>
+    <TenNS>Sầu Riêng Ri6 Cơm Vàng Hạt Lép</TenNS>
+    <MaDM>DM02</MaDM>
+    <TenDM>Trái cây miền Tây</TenDM>
+    <DonViTinh>Kg</DonViTinh>
+    <GiaBan>145000</GiaBan>
+    <SoLuongTon>35</SoLuongTon>
+    <XuatXu>Cai Lậy, Tiền Giang</XuatXu>
+    <MoTa>Sầu riêng Ri6 chín cây tự nhiên tại vườn Cai Lậy - Tiền Giang. Múi to dày cơm, màu vàng nghệ bắt mắt, vị ngọt béo đậm đà, hương thơm ngào ngạt.</MoTa>
+    <HinhAnh>/images/products/sau-rieng-ri6.svg</HinhAnh>
+    <LuotBan>428</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS06</MaNS>
+    <TenNS>Xoài Cát Hòa Lộc Loại 1</TenNS>
+    <MaDM>DM02</MaDM>
+    <TenDM>Trái cây miền Tây</TenDM>
+    <DonViTinh>Kg</DonViTinh>
+    <GiaBan>85000</GiaBan>
+    <SoLuongTon>70</SoLuongTon>
+    <XuatXu>Cái Bè, Tiền Giang</XuatXu>
+    <MoTa>Xoài cát Hòa Lộc chính gốc Cái Bè, trọng lượng 450-600g/quả. Thịt xoài vàng tươi, mịn không xơ, hương thơm dịu và ngọt đậm.</MoTa>
+    <HinhAnh>/images/products/xoai-cat-hoa-loc.svg</HinhAnh>
+    <LuotBan>275</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS07</MaNS>
+    <TenNS>Bưởi Da Xanh Ruột Hồng Bến Tre</TenNS>
+    <MaDM>DM02</MaDM>
+    <TenDM>Trái cây miền Tây</TenDM>
+    <DonViTinh>Quả (1.3-1.5kg)</DonViTinh>
+    <GiaBan>72000</GiaBan>
+    <SoLuongTon>90</SoLuongTon>
+    <XuatXu>Châu Thành, Bến Tre</XuatXu>
+    <MoTa>Bưởi da xanh Bến Tre đạt chuẩn xuất khẩu, vỏ mỏng, tép bưởi hồng đều mọng nước, vị ngọt thanh không hạt, giàu dinh dưỡng.</MoTa>
+    <HinhAnh>/images/products/buoi-da-xanh.svg</HinhAnh>
+    <LuotBan>310</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS08</MaNS>
+    <TenNS>Dừa Xiêm Xanh Gọt Trọc Bến Tre</TenNS>
+    <MaDM>DM02</MaDM>
+    <TenDM>Trái cây miền Tây</TenDM>
+    <DonViTinh>Chục (10 quả)</DonViTinh>
+    <GiaBan>135000</GiaBan>
+    <SoLuongTon>50</SoLuongTon>
+    <XuatXu>Giồng Trôm, Bến Tre</XuatXu>
+    <MoTa>Dừa xiêm xanh Bến Tre chính hiệu, nước ngọt mát tự nhiên, đã được gọt sẵn sạch sẽ tiện lợi để bảo quản lạnh.</MoTa>
+    <HinhAnh>/images/products/dua-xiem-xanh.svg</HinhAnh>
+    <LuotBan>188</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS09</MaNS>
+    <TenNS>Gạo ST25 Ông Cua Chính Hãng</TenNS>
+    <MaDM>DM03</MaDM>
+    <TenDM>Gạo &amp; Ngũ cốc đặc sản</TenDM>
+    <DonViTinh>Túi 5kg</DonViTinh>
+    <GiaBan>195000</GiaBan>
+    <SoLuongTon>150</SoLuongTon>
+    <XuatXu>Sóc Trăng</XuatXu>
+    <MoTa>Gạo ST25 giống lúa thơm đặc sản Sóc Trăng từng đạt giải Gạo ngon nhất thế giới. Hạt gạo dài trắng trong, cơm dẻo thơm hương lá dứa và cốm non, để nguội vẫn mềm.</MoTa>
+    <HinhAnh>/images/products/gao-st25.svg</HinhAnh>
+    <LuotBan>520</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS10</MaNS>
+    <TenNS>Gạo Nếp Cái Hoa Vàng Kinh Môn</TenNS>
+    <MaDM>DM03</MaDM>
+    <TenDM>Gạo &amp; Ngũ cốc đặc sản</TenDM>
+    <DonViTinh>Túi 2kg</DonViTinh>
+    <GiaBan>78000</GiaBan>
+    <SoLuongTon>85</SoLuongTon>
+    <XuatXu>Hải Dương</XuatXu>
+    <MoTa>Gạo nếp cái hoa vàng vụ mùa, hạt tròn mẩy, nấu xôi dẻo bóng thơm lừng, rất thích hợp cho các dịp lễ Tết và món ăn truyền thống.</MoTa>
+    <HinhAnh>/images/products/gao-nep.svg</HinhAnh>
+    <LuotBan>142</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS11</MaNS>
+    <TenNS>Cà Phê Arabica Cầu Đất Rang Mộc</TenNS>
+    <MaDM>DM04</MaDM>
+    <TenDM>Cà phê &amp; Trà Tây Nguyên</TenDM>
+    <DonViTinh>Gói 500g</DonViTinh>
+    <GiaBan>185000</GiaBan>
+    <SoLuongTon>60</SoLuongTon>
+    <XuatXu>Cầu Đất, Lâm Đồng</XuatXu>
+    <MoTa>100% hạt Arabica tuyển chọn độ cao 1.600m tại Cầu Đất, chế biến ướt (Washed) và rang mộc mức vừa, mang hương hoa trái cây và hậu vị ngọt thanh.</MoTa>
+    <HinhAnh>/images/products/caphe-arabica.svg</HinhAnh>
+    <LuotBan>265</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS12</MaNS>
+    <TenNS>Cà Phê Robusta Honey Buôn Ma Thuột</TenNS>
+    <MaDM>DM04</MaDM>
+    <TenDM>Cà phê &amp; Trà Tây Nguyên</TenDM>
+    <DonViTinh>Gói 500g</DonViTinh>
+    <GiaBan>140000</GiaBan>
+    <SoLuongTon>95</SoLuongTon>
+    <XuatXu>Buôn Ma Thuột, Đắk Lắk</XuatXu>
+    <MoTa>Cà phê Robusta chín đỏ hái lựa tay, sơ chế mật ong (Honey Process) giữ trọn độ đậm đà, hậu vị sô-cô-la caramel chuẩn gu pha phin Việt Nam.</MoTa>
+    <HinhAnh>/images/products/caphe-robusta.svg</HinhAnh>
+    <LuotBan>340</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS13</MaNS>
+    <TenNS>Trà Ô Long Thượng Hạng Bảo Lộc</TenNS>
+    <MaDM>DM04</MaDM>
+    <TenDM>Cà phê &amp; Trà Tây Nguyên</TenDM>
+    <DonViTinh>Hộp 200g</DonViTinh>
+    <GiaBan>160000</GiaBan>
+    <SoLuongTon>55</SoLuongTon>
+    <XuatXu>Bảo Lộc, Lâm Đồng</XuatXu>
+    <MoTa>Búp trà Ô Long 1 tôm 2 lá thu hái buổi sớm trên cao nguyên Bảo Lộc, nước trà vàng xanh trong trẻo, hương lan thoang thoảng và hậu vị ngọt sâu.</MoTa>
+    <HinhAnh>/images/products/tra-olong.svg</HinhAnh>
+    <LuotBan>178</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS14</MaNS>
+    <TenNS>Mật Ong Hoa Cà Phê Nguyên Chất</TenNS>
+    <MaDM>DM05</MaDM>
+    <TenDM>Đặc sản vùng miền &amp; Mật ong</TenDM>
+    <DonViTinh>Chai 500ml</DonViTinh>
+    <GiaBan>155000</GiaBan>
+    <SoLuongTon>75</SoLuongTon>
+    <XuatXu>Krông Pắc, Đắk Lắk</XuatXu>
+    <MoTa>Mật ong nguyên chất 100% thu hoạch đúng mùa hoa cà phê nở rộ tại Tây Nguyên, màu vàng hổ phách, sánh đặc, không pha đường và không chất bảo quản.</MoTa>
+    <HinhAnh>/images/products/mat-ong-tay-nguyen.svg</HinhAnh>
+    <LuotBan>290</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+  <NongSan>
+    <MaNS>NS15</MaNS>
+    <TenNS>Hạt Điều Rang Củi Vỏ Lụa Bình Phước</TenNS>
+    <MaDM>DM05</MaDM>
+    <TenDM>Đặc sản vùng miền &amp; Mật ong</TenDM>
+    <DonViTinh>Hộp 500g</DonViTinh>
+    <GiaBan>175000</GiaBan>
+    <SoLuongTon>60</SoLuongTon>
+    <XuatXu>Bù Đăng, Bình Phước</XuatXu>
+    <MoTa>Hạt điều loại A+ cỡ đại trồng tại Bình Phước, rang củi thủ công cùng muối biển tạo độ giòn rụm, vị béo bùi tự nhiên.</MoTa>
+    <HinhAnh>/images/products/hat-dieu.svg</HinhAnh>
+    <LuotBan>215</LuotBan>
+    <DangBan>true</DangBan>
+  </NongSan>
+</DanhSachNongSan>

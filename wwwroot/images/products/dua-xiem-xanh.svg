@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#14532d" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="480" height="340" rx="20" fill="url(#bg)"/>
+  <circle cx="410" cy="60" r="90" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="65" cy="290" r="80" fill="#ffffff" fill-opacity="0.14"/>
+  <rect x="20" y="18" width="160" height="30" rx="15" fill="#0d9488" fill-opacity="0.92"/>
+  <text x="100" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Bến Tre Chính Gốc</text>
+  <g filter="url(#sh)">
+    <circle cx="222" cy="170" r="50" fill="#15803d"/><polygon points="222,102 270,144 174,144" fill="#f8fafc"/><circle cx="282" cy="182" r="42" fill="#22c55e"/><line x1="242" y1="122" x2="274" y2="86" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <rect x="20" y="256" width="440" height="66" rx="14" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="240" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#14532d">Dừa Xiêm Xanh Gọt Sẵn</text>
+  <text x="240" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Giồng Trôm, Bến Tre • Nước ngọt mát lành</text>
+</svg>

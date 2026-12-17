@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachFAQ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="ChatbotFAQ.xsd">
+  <FAQ>
+    <MaFAQ>FAQ01</MaFAQ>
+    <TuKhoa>xin chào,chào,hello,hi,alo,hỗ trợ,tư vấn</TuKhoa>
+    <CauHoi>Xin chào, bạn có thể giúp gì cho tôi?</CauHoi>
+    <CauTraLoi>Xin chào quý khách! Tôi là Trợ lý Nông Sản Sạch XML. Bạn có thể hỏi tôi về giá bán, tồn kho của bất kỳ sản phẩm nào (ví dụ: "Giá gạo ST25", "Dâu tây Đà Lạt còn hàng không"), sản phẩm bán chạy, phí giao hàng, chính sách đổi trả hoặc cách hủy đơn hàng!</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ02</MaFAQ>
+    <TuKhoa>giao hàng,ship,phí ship,vận chuyển,bao lâu,thời gian giao</TuKhoa>
+    <CauHoi>Chính sách và phí giao hàng như thế nào?</CauHoi>
+    <CauTraLoi>Cửa hàng giao nhanh trong 2-4 giờ tại nội thành Đà Nẵng (phí 20.000đ, MIỄN PHÍ cho đơn từ 300.000đ). Các tỉnh thành khác giao xe lạnh/chuyển phát nhanh từ 1-3 ngày đảm bảo nông sản tươi ngon 100%.</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ03</MaFAQ>
+    <TuKhoa>thanh toán,chuyển khoản,cod,tiền mặt,trả tiền</TuKhoa>
+    <CauHoi>Cửa hàng hỗ trợ những hình thức thanh toán nào?</CauHoi>
+    <CauTraLoi>Quý khách có thể thanh toán khi nhận hàng (COD), chuyển khoản ngân hàng VietQR hoặc ví điện tử MoMo/VNPay. Quý khách được kiểm tra hàng tươi ngon trước khi thanh toán.</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ04</MaFAQ>
+    <TuKhoa>nguồn gốc,vietgap,hữu cơ,sạch,chất lượng,an toàn,xuất xứ</TuKhoa>
+    <CauHoi>Nông sản tại cửa hàng có đảm bảo sạch và rõ nguồn gốc không?</CauHoi>
+    <CauTraLoi>100% nông sản được thu mua trực tiếp từ hợp tác xã đạt chuẩn VietGAP/hữu cơ tại Đà Lạt, Tiền Giang, Bến Tre, Sóc Trăng và Tây Nguyên. Thông tin nguồn gốc được quản lý minh bạch và kiểm định tự động bằng chuẩn XML/XSD.</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ05</MaFAQ>
+    <TuKhoa>hủy đơn,hủy hàng,đổi trả,hoàn tiền,bảo hành</TuKhoa>
+    <CauHoi>Làm sao để hủy đơn hàng hoặc đổi trả sản phẩm?</CauHoi>
+    <CauTraLoi>Bạn có thể vào mục "Đơn hàng của tôi" và nhấn nút Hủy đơn trực tiếp khi đơn ở trạng thái "Chờ xác nhận" (ChoXacNhan). Nếu nông sản giao tới bị dập hỏng, cửa hàng cam kết 1 đổi 1 hoặc hoàn tiền 100% trong vòng 24 giờ.</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ06</MaFAQ>
+    <TuKhoa>khuyến mãi,giảm giá,ưu đãi,voucher,freeship</TuKhoa>
+    <CauHoi>Hiện tại có chương trình khuyến mãi nào không?</CauHoi>
+    <CauTraLoi>Hiện cửa hàng đang áp dụng MIỄN PHÍ giao hàng cho đơn từ 300.000đ và ưu đãi đặc biệt cho combo Nông sản Đà Lạt &amp; Gạo ST25 Sóc Trăng. Bạn hãy xem mục Sản phẩm bán chạy để chọn ưu đãi tốt nhất nhé!</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ07</MaFAQ>
+    <TuKhoa>liên hệ,địa chỉ,số điện thoại,hotline,cửa hàng ở đâu,nhóm,sinh viên,đồ án</TuKhoa>
+    <CauHoi>Thông tin liên hệ cửa hàng và nhóm thực hiện?</CauHoi>
+    <CauTraLoi>Website Bán Nông Sản Trực Tuyến là Đồ án môn Công nghệ XML do Nhóm 15 - Lớp 126CNX02 (Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng) thực hiện: Nguyễn Đỗ Hữu Giang (2415053122312) &amp; Đoàn Ngọc Tường (2415053122348), GVHD: Thầy Ngô Lê Quân. Hotline: 0905.122.312.</CauTraLoi>
+  </FAQ>
+  <FAQ>
+    <MaFAQ>FAQ08</MaFAQ>
+    <TuKhoa>xml,xsd,xslt,rss,xpath,công nghệ</TuKhoa>
+    <CauHoi>Hệ thống sử dụng những công nghệ XML nào?</CauHoi>
+    <CauTraLoi>Hệ thống tích hợp đầy đủ hệ sinh thái XML: Đồng bộ 2 chiều SQL Server &lt;-&gt; XML, kiểm định lược đồ XSD chi tiết dòng/cột, biến đổi báo cáo HTML qua XSLT có tham số lọc, truy vấn sản phẩm bằng XPath/LINQ to XML, xuất &amp; đọc nguồn cấp RSS 2.0 (/rss) và Chatbot tra cứu trực tiếp từ ChatbotFAQ.xml &amp; NongSan.xml!</CauTraLoi>
+  </FAQ>
+</DanhSachFAQ>

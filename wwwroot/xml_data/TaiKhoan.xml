@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="TaiKhoan.xsd">
+  <TaiKhoan>
+    <TenDangNhap>admin</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Nguyễn Đỗ Hữu Giang</HoTen>
+    <Email>giang.ndh@ute.udn.vn</Email>
+    <SDT>0905122312</SDT>
+    <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+    <Quyen>Admin</Quyen>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>admin2</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Đoàn Ngọc Tường</HoTen>
+    <Email>tuong.dn@ute.udn.vn</Email>
+    <SDT>0905122348</SDT>
+    <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+    <Quyen>Admin</Quyen>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>khachhang1</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Trần Minh Anh</HoTen>
+    <Email>minhanh.tran@gmail.com</Email>
+    <SDT>0914567890</SDT>
+    <DiaChi>120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChi>
+    <Quyen>KhachHang</Quyen>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>khachhang2</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Lê Quốc Bảo</HoTen>
+    <Email>quocbao.le@gmail.com</Email>
+    <SDT>0935678901</SDT>
+    <DiaChi>25 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+    <Quyen>KhachHang</Quyen>
+  </TaiKhoan>
+</DanhSachTaiKhoan>

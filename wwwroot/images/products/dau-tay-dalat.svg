@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#ffe4e6"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#14532d" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="480" height="340" rx="20" fill="url(#bg)"/>
+  <circle cx="410" cy="60" r="90" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="65" cy="290" r="80" fill="#ffffff" fill-opacity="0.14"/>
+  <rect x="20" y="18" width="160" height="30" rx="15" fill="#e11d48" fill-opacity="0.92"/>
+  <text x="100" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">VietGAP Đà Lạt</text>
+  <g filter="url(#sh)">
+    <path d="M240 226 C188 226 168 158 188 124 C205 98 275 98 292 124 C312 158 292 226 240 226 Z" fill="#e11d48"/><path d="M210 112 Q240 76 270 112 Q252 122 240 110 Q228 122 210 112 Z" fill="#16a34a"/><circle cx="215" cy="148" r="4" fill="#fde047"/><circle cx="240" cy="140" r="4" fill="#fde047"/><circle cx="265" cy="150" r="4" fill="#fde047"/><circle cx="226" cy="176" r="4" fill="#fde047"/><circle cx="254" cy="178" r="4" fill="#fde047"/><circle cx="240" cy="202" r="4" fill="#fde047"/>
+  </g>
+  <rect x="20" y="256" width="440" height="66" rx="14" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="240" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#14532d">Dâu Tây New Zealand</text>
+  <text x="240" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Đà Lạt, Lâm Đồng • Ngọt giòn tự nhiên</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTinTuc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="TinTuc.xsd">
+  <TinTuc>
+    <MaTin>TIN05</MaTin>
+    <TieuDe>Ứng dụng công nghệ XML, XSD, XSLT và RSS trong truy xuất &amp; số hóa nông sản sạch</TieuDe>
+    <TomTat>Mô hình kết hợp SQL Server với chuẩn trao đổi dữ liệu XML giúp chuẩn hóa thông tin nông sản, kiểm định chất lượng dữ liệu tự động và xuất báo cáo đa nền tảng.</TomTat>
+    <NoiDung>Trong chuyển đổi số nông nghiệp, khả năng trao đổi dữ liệu liên thông giữa nông trại, hợp tác xã và sàn thương mại điện tử đóng vai trò then chốt. Bằng việc sử dụng XML làm định dạng trung gian, kết hợp lược đồ XSD để kiểm định chặt chẽ ràng buộc giá bán, xuất xứ, tồn kho và XSLT để trình diễn báo cáo trực quan, hệ thống Website Bán Nông Sản Trực Tuyến (Nhóm 15 - Lớp 126CNX02) đảm bảo tính minh bạch, nhất quán dữ liệu và hỗ trợ cập nhật tin tức nông sản tự động qua nguồn cấp RSS 2.0.</NoiDung>
+    <NgayDang>2026-12-05T07:45:00</NgayDang>
+    <HinhAnh>/images/news/tin-cong-nghe-xml.svg</HinhAnh>
+  </TinTuc>
+  <TinTuc>
+    <MaTin>TIN04</MaTin>
+    <TieuDe>Cà phê Tây Nguyên rang mộc và xu hướng thưởng thức nông sản đặc sản nguyên bản</TieuDe>
+    <TomTat>Nông dân Cầu Đất và Buôn Ma Thuột đang chuyển mạnh sang thu hái trái chín 100% kết hợp phương pháp sơ chế Honey và Washed nâng tầm giá trị hạt cà phê Việt.</TomTat>
+    <NoiDung>Thay vì thu hoạch xô lẫn quả xanh như trước đây, các nông hộ cà phê đặc sản tại Cầu Đất (Lâm Đồng) và Buôn Ma Thuột (Đắk Lắk) hiện chỉ hái những trái cà phê chín mọng đỏ tươi trên cành. Sau đó hạt được phơi giàn cao dưới ánh nắng tự nhiên và rang mộc hoàn toàn không tẩm bơ hay hương liệu. Nhờ vậy, mỗi tách cà phê Arabica hay Robusta Honey đều lưu giữ trọn vẹn hương hoa, trái cây chín và hậu vị ngọt thanh tự nhiên của đất đỏ bazan Tây Nguyên.</NoiDung>
+    <NgayDang>2026-12-04T15:00:00</NgayDang>
+    <HinhAnh>/images/news/tin-caphe-taynguyen.svg</HinhAnh>
+  </TinTuc>
+  <TinTuc>
+    <MaTin>TIN03</MaTin>
+    <TieuDe>Mùa thu hoạch sầu riêng Ri6 miền Tây: Bí quyết chọn trái chín cây chuẩn vị</TieuDe>
+    <TomTat>Hướng dẫn nhận biết sầu riêng Ri6 chín tự nhiên không nhúng thuốc qua gai, cuống, âm thanh gõ và mùi thơm đặc trưng của vùng miệt vườn Tiền Giang.</TomTat>
+    <NoiDung>Sầu riêng Ri6 nổi tiếng với lớp cơm vàng ươm, hạt lép và vị ngọt béo đậm đà không ngấy. Để chọn được trái sầu riêng chín cây đúng chuẩn, người tiêu dùng nên quan sát phần cuống còn tươi xanh, gai nở đều và hơi cùn ở đầu gai. Khi gõ nhẹ vào vỏ sẽ nghe tiếng "bộp bộp" chắc nịch thay vì tiếng "boong boong" của trái còn non. Đặc biệt, sầu riêng chín cây luôn tỏa mùi thơm nồng ấm tự nhiên từ phần eo trái mà không cần bổ ra.</NoiDung>
+    <NgayDang>2026-12-03T11:15:00</NgayDang>
+    <HinhAnh>/images/news/tin-sau-rieng.svg</HinhAnh>
+  </TinTuc>
+  <TinTuc>
+    <MaTin>TIN02</MaTin>
+    <TieuDe>Hành trình rau củ sạch Đà Lạt đạt chuẩn VietGAP từ nông trại đến bàn ăn</TieuDe>
+    <TomTat>Quy trình trồng trọt trong nhà kính công nghệ cao kết hợp tưới nhỏ giọt Israel giúp rau củ Đà Lạt giữ trọn độ tươi giòn và an toàn tuyệt đối.</TomTat>
+    <NoiDung>Đà Lạt với khí hậu ôn hòa quanh năm là thủ phủ rau củ chất lượng cao của Việt Nam. Hiện nay, các hợp tác xã liên kết với chúng tôi đã áp dụng đồng bộ hệ thống cảm biến độ ẩm, giá thể sạch và kiểm soát dư lượng nghiêm ngặt trước khi thu hoạch. Toàn bộ dâu tây, cà chua bi và bông cải xanh được cắt hái vào sáng sớm, sơ chế trong phòng mát và vận chuyển bằng xe lạnh chuyên dụng, đảm bảo giữ nguyên hàm lượng vitamin và độ giòn ngọt tự nhiên khi giao tới gia đình bạn.</NoiDung>
+    <NgayDang>2026-12-02T09:30:00</NgayDang>
+    <HinhAnh>/images/news/tin-rau-dalat.svg</HinhAnh>
+  </TinTuc>
+  <TinTuc>
+    <MaTin>TIN01</MaTin>
+    <TieuDe>Gạo ST25 Sóc Trăng tiếp tục khẳng định vị thế gạo ngon hàng đầu thế giới</TieuDe>
+    <TomTat>Giống gạo thơm đặc sản do kỹ sư Hồ Quang Cua lai tạo tiếp tục chinh phục người tiêu dùng trong và ngoài nước nhờ quy trình canh tác lúa - tôm bền vững.</TomTat>
+    <NoiDung>Gạo ST25 là kết tinh của hơn 20 năm nghiên cứu lai tạo tại vùng đất Sóc Trăng. Nhờ được canh tác luân canh trên nền đất nuôi tôm sinh thái, cây lúa hấp thụ nguồn dinh dưỡng tự nhiên dồi dào và hạn chế tối đa phân bón hóa học. Hạt gạo ST25 dài, trắng trong, không bạc bụng; khi nấu tỏa hương thơm dịu nhẹ của lá dứa hòa quyện cốm non, hạt cơm dẻo ráo và giữ được độ mềm ngon ngay cả khi để nguội. Tại hệ thống Nông Sản Việt XML, mỗi túi gạo đều có mã truy xuất nguồn gốc rõ ràng và được đồng bộ minh bạch qua chuẩn dữ liệu XML.</NoiDung>
+    <NgayDang>2026-12-01T08:00:00</NgayDang>
+    <HinhAnh>/images/news/tin-gao-st25.svg</HinhAnh>
+  </TinTuc>
+</DanhSachTinTuc>
