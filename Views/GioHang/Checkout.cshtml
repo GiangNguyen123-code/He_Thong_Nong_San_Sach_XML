@@ -1,0 +1,64 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+    var user = ViewBag.User as TaiKhoan;
+    var total = Model.Sum(x => x.ThanhTien);
+}
+
+<h1 class="h3 fw-bold text-success mb-4"><i class="bi bi-bag-check-fill me-2"></i>Đặt Mua Nông Sản Trực Tuyến</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Thông tin người nhận &amp; giao hàng</h5>
+                <form asp-action="Checkout" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Khách hàng</label>
+                            <input type="text" class="form-control" value="@user?.HoTen (@user?.TenDangNhap)" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Số điện thoại</label>
+                            <input type="text" class="form-control" value="@user?.SDT" readonly />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                        <textarea name="diaChiGiao" class="form-control" rows="3" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố...">@user?.DiaChi</textarea>
+                    </div>
+                    <div class="alert alert-success border-0 small mb-4">
+                        <i class="bi bi-shield-check me-1"></i>
+                        <strong>Quy trình bảo toàn dữ liệu XML:</strong> Khi bạn bấm Đặt Hàng, hệ thống sẽ tự động kiểm định đơn hàng theo lược đồ <code>DonHang.xsd</code>, lưu giao dịch vào <strong>SQL Server</strong> và đồng bộ ngay ra <code>DonHang.xml</code> &amp; <code>NongSan.xml</code>.
+                    </div>
+                    <button type="submit" class="btn btn-organic btn-lg rounded-pill px-5">
+                        <i class="bi bi-check2-circle me-1"></i>Xác nhận đặt hàng (@total.ToString("N0")đ)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Chi tiết đơn hàng (@Model.Count mặt hàng)</h5>
+                @foreach (var item in Model)
+                {
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <div>
+                            <div class="fw-semibold">@item.TenNS</div>
+                            <small class="text-muted">@item.SoLuong x @item.DonGia.ToString("N0")đ (@item.DonViTinh)</small>
+                        </div>
+                        <strong class="text-success">@item.ThanhTien.ToString("N0")đ</strong>
+                    </div>
+                }
+                <div class="d-flex justify-content-between align-items-center pt-3">
+                    <span class="fw-bold fs-5">Tổng cộng:</span>
+                    <span class="fw-bold fs-4 text-success">@total.ToString("N0") VNĐ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
