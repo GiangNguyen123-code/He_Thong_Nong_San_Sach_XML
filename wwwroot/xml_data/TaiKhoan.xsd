@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:simpleType name="UsernameType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="50"/>
+      <xs:pattern value="[A-Za-z0-9_.\-]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PasswordType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="4"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhoneType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0[0-9]{8,11}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="QuyenType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Admin"/>
+      <xs:enumeration value="KhachHang"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachTaiKhoan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="TaiKhoan" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenDangNhap" type="UsernameType"/>
+              <xs:element name="MatKhau" type="PasswordType"/>
+              <xs:element name="HoTen">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="2"/>
+                    <xs:maxLength value="120"/>
+                    <xs:pattern value=".*\S.*"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Email" type="EmailType"/>
+              <xs:element name="SDT" type="PhoneType"/>
+              <xs:element name="DiaChi" type="xs:string" minOccurs="0"/>
+              <xs:element name="Quyen" type="QuyenType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:unique name="UniqueTenDangNhap">
+      <xs:selector xpath="TaiKhoan"/>
+      <xs:field xpath="TenDangNhap"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

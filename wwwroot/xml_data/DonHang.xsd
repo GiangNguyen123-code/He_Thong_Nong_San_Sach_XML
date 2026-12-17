@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:simpleType name="MaCodeType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="20"/>
+      <xs:pattern value="[A-Za-z0-9_\-]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NonEmptyText">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="300"/>
+      <xs:pattern value=".*\S.*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TrangThaiDonHangType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ChoXacNhan"/>
+      <xs:enumeration value="DangGiao"/>
+      <xs:enumeration value="HoanThanh"/>
+      <xs:enumeration value="DaHuy"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PositiveDecimalType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NonNegativeDecimalType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PositiveIntType">
+    <xs:restriction base="xs:integer">
+      <xs:minExclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachDonHang">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DonHang" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaDH" type="MaCodeType"/>
+              <xs:element name="TenDangNhap">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="3"/>
+                    <xs:maxLength value="50"/>
+                    <xs:pattern value="[A-Za-z0-9_.\-]+"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HoTenKhach" type="xs:string" minOccurs="0"/>
+              <xs:element name="NgayDat" type="xs:dateTime"/>
+              <xs:element name="TongTien" type="NonNegativeDecimalType"/>
+              <xs:element name="DiaChiGiao" type="NonEmptyText"/>
+              <xs:element name="TrangThai" type="TrangThaiDonHangType"/>
+              <xs:element name="ChiTietDonHangs">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ChiTietDonHang" minOccurs="1" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="MaNS" type="MaCodeType"/>
+                          <xs:element name="TenNS" type="xs:string" minOccurs="0"/>
+                          <xs:element name="SoLuong" type="PositiveIntType"/>
+                          <xs:element name="DonGia" type="PositiveDecimalType"/>
+                          <xs:element name="ThanhTien" type="PositiveDecimalType"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:unique name="UniqueMaDH">
+      <xs:selector xpath="DonHang"/>
+      <xs:field xpath="MaDH"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>
