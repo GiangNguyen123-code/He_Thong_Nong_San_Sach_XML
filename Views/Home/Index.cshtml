@@ -1,0 +1,173 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+    string CatIcon(string maDM) => maDM switch
+    {
+        "DM01" => "bi-flower3",
+        "DM02" => "bi-sun-fill",
+        "DM03" => "bi-award-fill",
+        "DM04" => "bi-cup-hot-fill",
+        _ => "bi-box2-heart-fill"
+    };
+}
+
+<!-- Hero gọn gàng, sạch mắt -->
+<section class="hero-organic mb-4 py-4 px-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <div class="hero-badge mb-2">
+                <i class="bi bi-patch-check-fill text-warning"></i>
+                Nông sản sạch VietGAP • SQL Server ↔ XML
+            </div>
+            <h1 class="h2 fw-bold mb-2">Nông Sản Sạch Việt Nam — Tươi Ngon Mỗi Ngày</h1>
+            <p class="mb-3 opacity-90 small" style="max-width:580px;">
+                Rau củ Đà Lạt, trái cây miền Tây, Gạo ST25 và cà phê Tây Nguyên truy xuất minh bạch bằng XML, XSD, XSLT &amp; RSS 2.0.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="NongSan" asp-action="Index" class="btn btn-warning btn-sm fw-bold rounded-pill px-4 py-2 text-dark">
+                    <i class="bi bi-search me-1"></i>Khám phá nông sản
+                </a>
+                <a asp-controller="XmlStudio" asp-action="Index" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
+                    <i class="bi bi-filetype-xml me-1"></i>XML Studio
+                </a>
+                <a asp-controller="TinTuc" asp-action="RssFeed" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
+                    <i class="bi bi-rss-fill text-warning me-1"></i>RSS 2.0
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="row g-2 text-center">
+                <div class="col-6">
+                    <div class="p-2 rounded-3" style="background:rgba(255,255,255,0.12);">
+                        <div class="h4 fw-bold text-warning mb-0">@Model.TongSanPham+</div>
+                        <div style="font-size:0.76rem;">Nông sản sạch</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-2 rounded-3" style="background:rgba(255,255,255,0.12);">
+                        <div class="h4 fw-bold text-warning mb-0">@Model.TongDanhMuc</div>
+                        <div style="font-size:0.76rem;">Danh mục vùng</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-2 rounded-3" style="background:rgba(255,255,255,0.12);">
+                        <div class="h4 fw-bold text-warning mb-0">@Model.TongFileXml</div>
+                        <div style="font-size:0.76rem;">File XML/XSD</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-2 rounded-3" style="background:rgba(255,255,255,0.12);">
+                        <div class="h4 fw-bold text-warning mb-0">100%</div>
+                        <div style="font-size:0.76rem;">Đạt chuẩn XSD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Danh mục nông sản gọn 1 hàng -->
+<section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 section-title mb-0"><i class="bi bi-grid-fill text-success me-2"></i>Danh Mục</h2>
+        <a asp-controller="NongSan" asp-action="Index" class="small fw-semibold text-success text-decoration-none">Tất cả <i class="bi bi-chevron-right"></i></a>
+    </div>
+    <div class="row g-2 row-cols-2 row-cols-md-3 row-cols-lg-5">
+        @foreach (var dm in Model.DanhMucs)
+        {
+            <div class="col">
+                <a asp-controller="NongSan" asp-action="Index" asp-route-maDM="@dm.MaDM" class="category-chip" title="@dm.MoTa">
+                    <span class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px;">
+                        <i class="bi @CatIcon(dm.MaDM)"></i>
+                    </span>
+                    <div class="fw-semibold small lh-sm">@dm.TenDM</div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Nông sản bán chạy nhất: 1 hàng tự trượt ngang -->
+<section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 section-title mb-0"><i class="bi bi-trophy-fill text-warning me-2"></i>Nông Sản Bán Chạy Nhất</h2>
+        <a asp-controller="XmlStudio" asp-action="XsltReport" asp-route-type="NongSan" target="_blank" class="btn btn-sm btn-outline-success rounded-pill py-1">
+            <i class="bi bi-file-earmark-code me-1"></i>Báo cáo XSLT
+        </a>
+    </div>
+
+    <div class="product-carousel-wrap" data-product-carousel data-interval="3000">
+        <button type="button" class="carousel-nav-btn carousel-nav-prev" aria-label="Trước">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="product-carousel-track">
+            @foreach (var item in Model.BanChayNhat)
+            {
+                <div class="product-carousel-slide">
+                    <partial name="_ProductCard" model="item" />
+                </div>
+            }
+        </div>
+        <button type="button" class="carousel-nav-btn carousel-nav-next" aria-label="Sau">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Sản phẩm đang bán: 1 hàng tự trượt ngang -->
+<section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 section-title mb-0"><i class="bi bi-shop text-success me-2"></i>Sản Phẩm Đang Bán</h2>
+        <a asp-controller="NongSan" asp-action="Index" class="btn btn-sm btn-organic rounded-pill px-3 py-1">
+            Xem tất cả <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="product-carousel-wrap" data-product-carousel data-interval="3600">
+        <button type="button" class="carousel-nav-btn carousel-nav-prev" aria-label="Trước">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="product-carousel-track">
+            @foreach (var item in Model.DangBan)
+            {
+                <div class="product-carousel-slide">
+                    <partial name="_ProductCard" model="item" />
+                </div>
+            }
+        </div>
+        <button type="button" class="carousel-nav-btn carousel-nav-next" aria-label="Sau">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Tin tức nông nghiệp gọn mắt -->
+<section class="mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 section-title mb-0"><i class="bi bi-newspaper text-success me-2"></i>Tin Tức Nông Nghiệp</h2>
+        <div class="d-flex gap-2">
+            <a asp-controller="TinTuc" asp-action="RssFeed" class="btn btn-sm btn-warning rounded-pill text-dark fw-semibold py-1">
+                <i class="bi bi-rss-fill me-1"></i>RSS
+            </a>
+            <a asp-controller="TinTuc" asp-action="Index" class="btn btn-sm btn-outline-success rounded-pill py-1">Xem thêm</a>
+        </div>
+    </div>
+    <div class="row g-3">
+        @foreach (var tin in Model.TinTucMoi)
+        {
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                    <img src="@tin.HinhAnh" alt="@tin.TieuDe" class="card-img-top" style="aspect-ratio:16/9;object-fit:cover;" />
+                    <div class="card-body p-3 d-flex flex-column">
+                        <small class="text-success fw-semibold mb-1">@tin.NgayDang.ToString("dd/MM/yyyy")</small>
+                        <h6 class="fw-bold mb-1 line-clamp-2">@tin.TieuDe</h6>
+                        <p class="small text-muted line-clamp-2 mb-2 flex-grow-1">@tin.TomTat</p>
+                        <a asp-controller="TinTuc" asp-action="Details" asp-route-id="@tin.MaTin" class="small fw-semibold text-success text-decoration-none">
+                            Đọc tiếp <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
